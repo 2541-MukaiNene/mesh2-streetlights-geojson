@@ -22,3 +22,17 @@ GitHub表示・軽量利用向けに、同じデータをMultiPoint形式にし�
 
 - `text-2573dd47592e-1.compact.geojson`
 - `night-brightness-2026-07-10.compact.geojson`
+
+## Map
+
+`index.html` で、街灯と夜間明るさログを地図表示できます。
+
+明るさは以下の順で色分けしています。
+
+- 0: 黒
+- 1〜20: 紫
+- 21〜60: 赤
+- 61〜120: 黄
+- 121以上: 白
+
+GitHub Pagesを有効にすると、ブラウザで地図として表示できます。
