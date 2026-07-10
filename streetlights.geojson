@@ -1,0 +1,1002 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361953,
+          33.972212
+        ]
+      },
+      "properties": {
+        "色": "白街灯",
+        "Google map": "33° 58' 19.9632\" N 134° 21' 43.0308\" E",
+        "latitude": 33.972212,
+        "longitude": 134.361953
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361931,
+          33.972665
+        ]
+      },
+      "properties": {
+        "色": "白街灯",
+        "Google map": "33° 58' 21.594\" N 134° 21' 42.9516\" E",
+        "latitude": 33.972665,
+        "longitude": 134.361931
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361742,
+          33.973994000000005
+        ]
+      },
+      "properties": {
+        "色": "周辺5つ",
+        "場所": "駐車場前",
+        "Google map": "33° 58' 26.3784\" N 134° 21' 42.2712\" E",
+        "latitude": 33.973994000000005,
+        "longitude": 134.361742
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.36162299999998,
+          33.974636000000004
+        ]
+      },
+      "properties": {
+        "場所": "橋のホーム側",
+        "Google map": "33° 58' 28.6896\" N 134° 21' 41.8428\" E",
+        "latitude": 33.974636000000004,
+        "longitude": 134.36162299999998
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361469,
+          33.974473
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 28.1028\" N 134° 21' 41.2884\" E",
+        "latitude": 33.974473,
+        "longitude": 134.361469
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.36032799999998,
+          33.97426388888889
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 27.35\" N 134° 21' 37.1808\" E",
+        "latitude": 33.97426388888889,
+        "longitude": 134.36032799999998
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.359893,
+          33.970618
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 14.2248\" N 134° 21' 35.6148\" E",
+        "latitude": 33.970618,
+        "longitude": 134.359893
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35889,
+          33.970464
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 13.6704\" N 134° 21' 32.004\" E",
+        "latitude": 33.970464,
+        "longitude": 134.35889
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.357823,
+          33.969855
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 11.478\" N 134° 21' 28.1628\" E",
+        "latitude": 33.969855,
+        "longitude": 134.357823
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35738,
+          33.969703
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 10.9308\" N 134° 21' 26.568\" E",
+        "latitude": 33.969703,
+        "longitude": 134.35738
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35711769444444,
+          33.969591111111114
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 10.528\" N 134° 21' 25.6237\" E",
+        "latitude": 33.969591111111114,
+        "longitude": 134.35711769444444
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35303199999998,
+          33.969428
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 9.9408\" N 134° 21' 10.9152\" E",
+        "latitude": 33.969428,
+        "longitude": 134.35303199999998
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.3525,
+          33.968924
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 8.1264\" N 134° 21' 9\" E",
+        "latitude": 33.968924,
+        "longitude": 134.3525
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35226,
+          33.968393
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 6.2148\" N 134° 21' 8.136\" E",
+        "latitude": 33.968393,
+        "longitude": 134.35226
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.349545,
+          33.96866
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 7.176\" N 134° 20' 58.362\" E",
+        "latitude": 33.96866,
+        "longitude": 134.349545
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.34866300000002,
+          33.968594
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 6.9384\" N 134° 20' 55.1868\" E",
+        "latitude": 33.968594,
+        "longitude": 134.34866300000002
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.348148,
+          33.968713
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 7.3668\" N 134° 20' 53.3328\" E",
+        "latitude": 33.968713,
+        "longitude": 134.348148
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.34787500000002,
+          33.968695000000004
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 7.302\" N 134° 20' 52.35\" E",
+        "latitude": 33.968695000000004,
+        "longitude": 134.34787500000002
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.347842,
+          33.968533
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 6.7188\" N 134° 20' 52.2312\" E",
+        "latitude": 33.968533,
+        "longitude": 134.347842
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.347257,
+          33.968621
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 7.0356\" N 134° 20' 50.1252\" E",
+        "latitude": 33.968621,
+        "longitude": 134.347257
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.346587,
+          33.968728
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 7.4208\" N 134° 20' 47.7132\" E",
+        "latitude": 33.968728,
+        "longitude": 134.346587
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.346248,
+          33.968851
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 7.8636\" N 134° 20' 46.4928\" E",
+        "latitude": 33.968851,
+        "longitude": 134.346248
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.345491,
+          33.968918
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 8.1048\" N 134° 20' 43.7676\" E",
+        "latitude": 33.968918,
+        "longitude": 134.345491
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.344773,
+          33.968815
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 7.734\" N 134° 20' 41.1828\" E",
+        "latitude": 33.968815,
+        "longitude": 134.344773
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.345789,
+          33.967909
+        ]
+      },
+      "properties": {
+        "色": "白色",
+        "場所": "家の壁",
+        "Google map": "33° 58' 4.4724\" N 134° 20' 44.8404\" E",
+        "latitude": 33.967909,
+        "longitude": 134.345789
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.34566,
+          33.967629
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.4644\" N 134° 20' 44.376\" E",
+        "latitude": 33.967629,
+        "longitude": 134.34566
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.34608500000002,
+          33.967521000000005
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.0756\" N 134° 20' 45.906\" E",
+        "latitude": 33.967521000000005,
+        "longitude": 134.34608500000002
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.346296,
+          33.967449
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.8164\" N 134° 20' 46.6656\" E",
+        "latitude": 33.967449,
+        "longitude": 134.346296
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.346688,
+          33.967459000000005
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.8524\" N 134° 20' 48.0768\" E",
+        "latitude": 33.967459000000005,
+        "longitude": 134.346688
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.347005,
+          33.967436
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.7696\" N 134° 20' 49.218\" E",
+        "latitude": 33.967436,
+        "longitude": 134.347005
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.347203,
+          33.967467
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.8812\" N 134° 20' 49.9308\" E",
+        "latitude": 33.967467,
+        "longitude": 134.347203
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.347272,
+          33.967414000000005
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.6904\" N 134° 20' 50.1792\" E",
+        "latitude": 33.967414000000005,
+        "longitude": 134.347272
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.347745,
+          33.967513000000004
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.0468\" N 134° 20' 51.882\" E",
+        "latitude": 33.967513000000004,
+        "longitude": 134.347745
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.347882,
+          33.967455
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.838\" N 134° 20' 52.3752\" E",
+        "latitude": 33.967455,
+        "longitude": 134.347882
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.348038,
+          33.967583000000005
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.2988\" N 134° 20' 52.9368\" E",
+        "latitude": 33.967583000000005,
+        "longitude": 134.348038
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.348232,
+          33.967544000000004
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.1584\" N 134° 20' 53.6352\" E",
+        "latitude": 33.967544000000004,
+        "longitude": 134.348232
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.348418,
+          33.967601
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.3636\" N 134° 20' 54.3048\" E",
+        "latitude": 33.967601,
+        "longitude": 134.348418
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.34874419444446,
+          33.967587111111115
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.3136\" N 134° 20' 55.4791\" E",
+        "latitude": 33.967587111111115,
+        "longitude": 134.34874419444446
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.34889800000002,
+          33.967529
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.1044\" N 134° 20' 56.0328\" E",
+        "latitude": 33.967529,
+        "longitude": 134.34889800000002
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.34948300000002,
+          33.967647
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.5292\" N 134° 20' 58.1388\" E",
+        "latitude": 33.967647,
+        "longitude": 134.34948300000002
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.349659,
+          33.96764
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.504\" N 134° 20' 58.7724\" E",
+        "latitude": 33.96764,
+        "longitude": 134.349659
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.3500738888889,
+          33.967562111111114
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.2236\" N 134° 21' 0.266\" E",
+        "latitude": 33.967562111111114,
+        "longitude": 134.3500738888889
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.350258,
+          33.967687000000005
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.6732\" N 134° 21' 0.9288\" E",
+        "latitude": 33.967687000000005,
+        "longitude": 134.350258
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35054,
+          33.967604
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.3744\" N 134° 21' 1.944\" E",
+        "latitude": 33.967604,
+        "longitude": 134.35054
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35091699999998,
+          33.967464
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.8704\" N 134° 21' 3.3012\" E",
+        "latitude": 33.967464,
+        "longitude": 134.35091699999998
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.351241,
+          33.967231000000005
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.0316\" N 134° 21' 4.4676\" E",
+        "latitude": 33.967231000000005,
+        "longitude": 134.351241
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35233169444444,
+          33.96736769444445
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.5237\" N 134° 21' 8.3941\" E",
+        "latitude": 33.96736769444445,
+        "longitude": 134.35233169444444
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35271799999998,
+          33.967432
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.7552\" N 134° 21' 9.7848\" E",
+        "latitude": 33.967432,
+        "longitude": 134.35271799999998
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.353159,
+          33.967714
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.7704\" N 134° 21' 11.3724\" E",
+        "latitude": 33.967714,
+        "longitude": 134.353159
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.353489,
+          33.967792
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 4.0512\" N 134° 21' 12.5604\" E",
+        "latitude": 33.967792,
+        "longitude": 134.353489
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.353523,
+          33.96764
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.504\" N 134° 21' 12.6828\" E",
+        "latitude": 33.96764,
+        "longitude": 134.353523
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.354073,
+          33.967058
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 1.4088\" N 134° 21' 14.6628\" E",
+        "latitude": 33.967058,
+        "longitude": 134.354073
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.354794,
+          33.966667
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 0.0012\" N 134° 21' 17.2584\" E",
+        "latitude": 33.966667,
+        "longitude": 134.354794
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.3552881111111,
+          33.96660888888889
+        ]
+      },
+      "properties": {
+        "Google map": "33° 57' 59.792\" N 134° 21' 19.0372\" E",
+        "latitude": 33.96660888888889,
+        "longitude": 134.3552881111111
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35668488888888,
+          33.96658580555556
+        ]
+      },
+      "properties": {
+        "Google map": "33° 57' 59.7089\" N 134° 21' 24.0656\" E",
+        "latitude": 33.96658580555556,
+        "longitude": 134.35668488888888
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.3575305,
+          33.96697869444445
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 1.1233\" N 134° 21' 27.1098\" E",
+        "latitude": 33.96697869444445,
+        "longitude": 134.3575305
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35868,
+          33.967304
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 2.2944\" N 134° 21' 31.248\" E",
+        "latitude": 33.967304,
+        "longitude": 134.35868
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.35921399999998,
+          33.967518000000005
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.0648\" N 134° 21' 33.1704\" E",
+        "latitude": 33.967518000000005,
+        "longitude": 134.35921399999998
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.36061,
+          33.967725
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 3.81\" N 134° 21' 38.196\" E",
+        "latitude": 33.967725,
+        "longitude": 134.36061
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361175,
+          33.968046
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 4.9656\" N 134° 21' 40.23\" E",
+        "latitude": 33.968046,
+        "longitude": 134.361175
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361303,
+          33.968403
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 6.2508\" N 134° 21' 40.6908\" E",
+        "latitude": 33.968403,
+        "longitude": 134.361303
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361936,
+          33.96953
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 10.308\" N 134° 21' 42.9696\" E",
+        "latitude": 33.96953,
+        "longitude": 134.361936
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.361916,
+          33.969603
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 10.5708\" N 134° 21' 42.8976\" E",
+        "latitude": 33.969603,
+        "longitude": 134.361916
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.36219888888888,
+          33.97083011111111
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 14.9884\" N 134° 21' 43.916\" E",
+        "latitude": 33.97083011111111,
+        "longitude": 134.36219888888888
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.36233030555556,
+          33.97102669444445
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 15.6961\" N 134° 21' 44.3891\" E",
+        "latitude": 33.97102669444445,
+        "longitude": 134.36233030555556
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          134.363408,
+          33.972012
+        ]
+      },
+      "properties": {
+        "Google map": "33° 58' 19.2432\" N 134° 21' 48.2688\" E",
+        "latitude": 33.972012,
+        "longitude": 134.363408
+      }
+    }
+  ]
+}
