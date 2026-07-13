@@ -36,30 +36,35 @@
       line-height: 1.25;
     }
 
-    .panel-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
+    .panel-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
     }
 
-    .language-toggle {
-      flex: 0 0 auto;
+    .panel-button {
       padding: 7px 10px;
       border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 999px;
+      border-radius: 12px;
       color: #f8fafc;
       background: rgba(255, 255, 255, 0.1);
       cursor: pointer;
       font: inherit;
       font-size: 12px;
-      line-height: 1;
+      line-height: 1.2;
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .language-toggle:hover {
+    .panel-button:hover {
       background: rgba(255, 255, 255, 0.18);
       transform: translateY(-1px);
+    }
+
+    .panel-button:disabled {
+      cursor: wait;
+      opacity: 0.65;
+      transform: none;
     }
 
     .panel p {
@@ -67,6 +72,14 @@
       color: #cbd5e1;
       font-size: 13px;
       line-height: 1.55;
+    }
+
+    .status {
+      min-height: 17px;
+      margin: -2px 0 10px;
+      color: #cbd5e1;
+      font-size: 12px;
+      line-height: 1.4;
     }
 
     .legend {
@@ -123,11 +136,13 @@
 <body>
   <div id="map"></div>
   <section class="panel">
-    <div class="panel-header">
-      <h1 data-i18n="title">MESH2 Night Brightness Map</h1>
-      <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch language">English</button>
-    </div>
+    <h1 data-i18n="title">MESH2 Night Brightness Map</h1>
     <p data-i18n="description">明るさログを地図上に表示します。暗い地点ほど黒、明るい地点ほど白に近づきます。</p>
+    <div class="panel-actions">
+      <button id="locationButton" class="panel-button" type="button" data-i18n="locationButton">現在地を表示</button>
+      <button id="languageToggle" class="panel-button" type="button" aria-label="Switch language">English</button>
+    </div>
+    <div id="locationStatus" class="status" aria-live="polite"></div>
     <div class="legend" aria-label="Brightness legend">
       <div class="legend-row"><span class="swatch" style="color:#050505;background:#050505"></span><span data-i18n="legendBlack">0：黒</span></div>
       <div class="legend-row"><span class="swatch" style="color:#7c3aed;background:#7c3aed"></span><span data-i18n="legendPurple">1〜20：紫</span></div>
@@ -160,6 +175,15 @@
         brightnessPoints: "明るさポイント",
         streetlights: "街灯",
         toggleLabel: "English",
+        locationButton: "現在地を表示",
+        locating: "現在地を取得しています…",
+        locationFound: "現在地を表示しました。",
+        locationUnsupported: "このブラウザでは現在地を取得できません。",
+        locationDenied: "位置情報の利用が許可されませんでした。",
+        locationUnavailable: "現在地を取得できませんでした。",
+        locationTimeout: "現在地の取得がタイムアウトしました。",
+        locationPopup: "現在地",
+        locationAccuracy: "推定精度",
         noProperties: "情報なし",
         loadError: "地図データの読み込みに失敗しました。GitHub Pagesで開いているか確認してください。",
         layerBrightness: "明るさ",
@@ -189,6 +213,15 @@
         brightnessPoints: "brightness points",
         streetlights: "streetlights",
         toggleLabel: "日本語",
+        locationButton: "Show my location",
+        locating: "Getting your location…",
+        locationFound: "Your location is shown.",
+        locationUnsupported: "This browser does not support location access.",
+        locationDenied: "Location permission was denied.",
+        locationUnavailable: "Could not get your location.",
+        locationTimeout: "Location request timed out.",
+        locationPopup: "Your location",
+        locationAccuracy: "Estimated accuracy",
         noProperties: "No properties",
         loadError: "Failed to load map data. Please open this through GitHub Pages.",
         layerBrightness: "Brightness",
@@ -211,6 +244,8 @@
 
     let currentLanguage = localStorage.getItem("mesh2-map-language") || "ja";
     let layerControl;
+    let locationMarker;
+    let locationCircle;
 
     const t = (key) => translations[currentLanguage][key] || key;
     const fieldLabel = (key) => translations[currentLanguage].fields[key] || key;
@@ -222,6 +257,9 @@
       });
       document.getElementById("languageToggle").textContent = t("toggleLabel");
       document.getElementById("languageToggle").setAttribute("aria-label", currentLanguage === "ja" ? "Switch to English" : "日本語に切り替え");
+      if (document.getElementById("locationStatus").dataset.statusKey) {
+        document.getElementById("locationStatus").textContent = t(document.getElementById("locationStatus").dataset.statusKey);
+      }
       if (layerControl) {
         map.removeControl(layerControl);
         addLayerControl();
@@ -233,6 +271,66 @@
       currentLanguage = currentLanguage === "ja" ? "en" : "ja";
       applyLanguage();
     });
+
+    const setLocationStatus = (key) => {
+      const status = document.getElementById("locationStatus");
+      status.dataset.statusKey = key;
+      status.textContent = t(key);
+    };
+
+    const showCurrentLocation = () => {
+      const button = document.getElementById("locationButton");
+      if (!navigator.geolocation) {
+        setLocationStatus("locationUnsupported");
+        return;
+      }
+
+      button.disabled = true;
+      setLocationStatus("locating");
+
+      navigator.geolocation.getCurrentPosition((position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        const latLng = [latitude, longitude];
+
+        if (locationMarker) locationMarker.remove();
+        if (locationCircle) locationCircle.remove();
+
+        locationMarker = L.circleMarker(latLng, {
+          radius: 9,
+          color: "#2563eb",
+          weight: 3,
+          fillColor: "#60a5fa",
+          fillOpacity: 0.92
+        }).bindPopup(() => `<b>${t("locationPopup")}</b><br>${t("locationAccuracy")}: ${Math.round(accuracy)} m`).addTo(map);
+
+        locationCircle = L.circle(latLng, {
+          radius: accuracy,
+          color: "#60a5fa",
+          weight: 1,
+          fillColor: "#93c5fd",
+          fillOpacity: 0.18
+        }).addTo(map);
+
+        map.setView(latLng, Math.max(map.getZoom(), 17));
+        locationMarker.openPopup();
+        setLocationStatus("locationFound");
+        button.disabled = false;
+      }, (error) => {
+        const keyByCode = {
+          1: "locationDenied",
+          2: "locationUnavailable",
+          3: "locationTimeout"
+        };
+        setLocationStatus(keyByCode[error.code] || "locationUnavailable");
+        button.disabled = false;
+      }, {
+        enableHighAccuracy: true,
+        timeout: 10000,
+        maximumAge: 30000
+      });
+    };
+
+    document.getElementById("locationButton").addEventListener("click", showCurrentLocation);
 
     const colorForBrightness = (value) => {
       const brightness = Number(value);
