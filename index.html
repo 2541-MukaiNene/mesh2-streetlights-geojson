@@ -6,42 +6,234 @@
   <title>MESH2 Night Brightness Map</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
-    html, body, #map { height: 100%; margin: 0; }
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b1020; }
-    .panel { position: absolute; z-index: 1000; top: 16px; left: 16px; width: min(340px, calc(100vw - 32px)); padding: 16px; border-radius: 18px; color: #f8fafc; background: rgba(10, 15, 30, 0.88); box-shadow: 0 16px 40px rgba(0,0,0,.28); backdrop-filter: blur(10px); }
-    .panel h1 { margin: 0 0 6px; font-size: 18px; line-height: 1.25; }
-    .panel p { margin: 0 0 12px; color: #cbd5e1; font-size: 13px; line-height: 1.55; }
-    .legend { display: grid; gap: 7px; margin-top: 10px; font-size: 13px; }
-    .legend-row { display: flex; align-items: center; gap: 8px; }
-    .swatch { width: 18px; height: 18px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; box-shadow: 0 0 12px currentColor; }
-    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    .stat { padding: 9px 10px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: rgba(255,255,255,.07); }
-    .stat b { display: block; font-size: 17px; }
-    .stat span { color: #cbd5e1; font-size: 11px; }
-    .leaflet-popup-content { font-size: 13px; line-height: 1.45; }
+    html, body, #map {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1020;
+    }
+
+    .panel {
+      position: absolute;
+      z-index: 1000;
+      top: 16px;
+      left: 16px;
+      width: min(340px, calc(100vw - 32px));
+      padding: 16px;
+      border-radius: 18px;
+      color: #f8fafc;
+      background: rgba(10, 15, 30, 0.88);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(10px);
+    }
+
+    .panel h1 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .language-toggle {
+      flex: 0 0 auto;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 999px;
+      color: #f8fafc;
+      background: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      font: inherit;
+      font-size: 12px;
+      line-height: 1;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .language-toggle:hover {
+      background: rgba(255, 255, 255, 0.18);
+      transform: translateY(-1px);
+    }
+
+    .panel p {
+      margin: 0 0 12px;
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .legend {
+      display: grid;
+      gap: 7px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat {
+      padding: 9px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 17px;
+    }
+
+    .stat span {
+      color: #cbd5e1;
+      font-size: 11px;
+    }
+
+    .leaflet-popup-content {
+      font-size: 13px;
+      line-height: 1.45;
+    }
   </style>
 </head>
 <body>
   <div id="map"></div>
   <section class="panel">
-    <h1>MESH2 Night Brightness Map</h1>
-    <p>明るさログを地図上に表示します。暗い地点ほど黒、明るい地点ほど白に近づきます。</p>
+    <div class="panel-header">
+      <h1 data-i18n="title">MESH2 Night Brightness Map</h1>
+      <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch language">English</button>
+    </div>
+    <p data-i18n="description">明るさログを地図上に表示します。暗い地点ほど黒、明るい地点ほど白に近づきます。</p>
     <div class="legend" aria-label="Brightness legend">
-      <div class="legend-row"><span class="swatch" style="color:#050505;background:#050505"></span>0：黒</div>
-      <div class="legend-row"><span class="swatch" style="color:#7c3aed;background:#7c3aed"></span>1〜20：紫</div>
-      <div class="legend-row"><span class="swatch" style="color:#ef4444;background:#ef4444"></span>21〜60：赤</div>
-      <div class="legend-row"><span class="swatch" style="color:#facc15;background:#facc15"></span>61〜120：黄</div>
-      <div class="legend-row"><span class="swatch" style="color:#ffffff;background:#ffffff"></span>121以上：白</div>
+      <div class="legend-row"><span class="swatch" style="color:#050505;background:#050505"></span><span data-i18n="legendBlack">0：黒</span></div>
+      <div class="legend-row"><span class="swatch" style="color:#7c3aed;background:#7c3aed"></span><span data-i18n="legendPurple">1〜20：紫</span></div>
+      <div class="legend-row"><span class="swatch" style="color:#ef4444;background:#ef4444"></span><span data-i18n="legendRed">21〜60：赤</span></div>
+      <div class="legend-row"><span class="swatch" style="color:#facc15;background:#facc15"></span><span data-i18n="legendYellow">61〜120：黄</span></div>
+      <div class="legend-row"><span class="swatch" style="color:#ffffff;background:#ffffff"></span><span data-i18n="legendWhite">121以上：白</span></div>
     </div>
     <div class="stats">
-      <div class="stat"><b id="pointCount">-</b><span>brightness points</span></div>
-      <div class="stat"><b id="streetlightCount">-</b><span>streetlights</span></div>
+      <div class="stat"><b id="pointCount">-</b><span data-i18n="brightnessPoints">brightness points</span></div>
+      <div class="stat"><b id="streetlightCount">-</b><span data-i18n="streetlights">streetlights</span></div>
     </div>
   </section>
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
-    const brightnessFiles = ["text-2573dd47592e-1.geojson", "night-brightness-2026-07-10.geojson"];
+    const brightnessFiles = [
+      "text-2573dd47592e-1.geojson",
+      "night-brightness-2026-07-10.geojson"
+    ];
     const streetlightFile = "streetlights.geojson";
+    const translations = {
+      ja: {
+        title: "MESH2 夜間明るさマップ",
+        description: "明るさログを地図上に表示します。暗い地点ほど黒、明るい地点ほど白に近づきます。",
+        legendBlack: "0：黒",
+        legendPurple: "1〜20：紫",
+        legendRed: "21〜60：赤",
+        legendYellow: "61〜120：黄",
+        legendWhite: "121以上：白",
+        brightnessPoints: "明るさポイント",
+        streetlights: "街灯",
+        toggleLabel: "English",
+        noProperties: "情報なし",
+        loadError: "地図データの読み込みに失敗しました。GitHub Pagesで開いているか確認してください。",
+        layerBrightness: "明るさ",
+        layerStreetlights: "街灯",
+        fields: {
+          time: "時刻",
+          accuracy: "精度",
+          brightness: "明るさ",
+          level: "レベル",
+          light_sensor: "光センサー",
+          source: "出典",
+          "色": "色",
+          "場所": "場所",
+          "Google map": "Google map",
+          latitude: "緯度",
+          longitude: "経度"
+        }
+      },
+      en: {
+        title: "MESH2 Night Brightness Map",
+        description: "Night brightness logs are shown on the map. Darker places are black; brighter places move toward white.",
+        legendBlack: "0: Black",
+        legendPurple: "1–20: Purple",
+        legendRed: "21–60: Red",
+        legendYellow: "61–120: Yellow",
+        legendWhite: "121+: White",
+        brightnessPoints: "brightness points",
+        streetlights: "streetlights",
+        toggleLabel: "日本語",
+        noProperties: "No properties",
+        loadError: "Failed to load map data. Please open this through GitHub Pages.",
+        layerBrightness: "Brightness",
+        layerStreetlights: "Streetlights",
+        fields: {
+          time: "Time",
+          accuracy: "Accuracy",
+          brightness: "Brightness",
+          level: "Level",
+          light_sensor: "Light sensor",
+          source: "Source",
+          "色": "Color",
+          "場所": "Place",
+          "Google map": "Google map",
+          latitude: "Latitude",
+          longitude: "Longitude"
+        }
+      }
+    };
+
+    let currentLanguage = localStorage.getItem("mesh2-map-language") || "ja";
+    let layerControl;
+
+    const t = (key) => translations[currentLanguage][key] || key;
+    const fieldLabel = (key) => translations[currentLanguage].fields[key] || key;
+
+    const applyLanguage = () => {
+      document.documentElement.lang = currentLanguage;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = t(element.dataset.i18n);
+      });
+      document.getElementById("languageToggle").textContent = t("toggleLabel");
+      document.getElementById("languageToggle").setAttribute("aria-label", currentLanguage === "ja" ? "Switch to English" : "日本語に切り替え");
+      if (layerControl) {
+        map.removeControl(layerControl);
+        addLayerControl();
+      }
+      localStorage.setItem("mesh2-map-language", currentLanguage);
+    };
+
+    document.getElementById("languageToggle").addEventListener("click", () => {
+      currentLanguage = currentLanguage === "ja" ? "en" : "ja";
+      applyLanguage();
+    });
+
     const colorForBrightness = (value) => {
       const brightness = Number(value);
       if (!Number.isFinite(brightness) || brightness <= 0) return "#050505";
@@ -50,45 +242,99 @@
       if (brightness <= 120) return "#facc15";
       return "#ffffff";
     };
-    const map = L.map("map", { preferCanvas: true, zoomControl: false });
+
+    const map = L.map("map", {
+      preferCanvas: true,
+      zoomControl: false
+    });
+
     L.control.zoom({ position: "bottomright" }).addTo(map);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 20, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 20,
+      attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+
     const brightnessLayer = L.layerGroup().addTo(map);
     const streetlightLayer = L.layerGroup().addTo(map);
     const bounds = [];
     let brightnessCount = 0;
     let streetlightCount = 0;
-    const popup = (props) => Object.entries(props).filter(([, v]) => v !== null && v !== "").map(([k, v]) => `<b>${k}</b>: ${v}`).join("<br>") || "No properties";
+
+    const popup = (props) => {
+      const rows = Object.entries(props)
+        .filter(([, value]) => value !== null && value !== "")
+        .map(([key, value]) => `<b>${fieldLabel(key)}</b>: ${value}`)
+        .join("<br>");
+      return rows || t("noProperties");
+    };
+
     const addBrightnessPoint = (feature) => {
       const [lng, lat] = feature.geometry.coordinates;
       const props = feature.properties || {};
       const color = colorForBrightness(props.brightness);
-      L.circleMarker([lat, lng], { radius: 5, color, weight: 1, fillColor: color, fillOpacity: .72 }).bindPopup(popup(props)).addTo(brightnessLayer);
+      const marker = L.circleMarker([lat, lng], {
+        radius: 5,
+        color,
+        weight: 1,
+        fillColor: color,
+        fillOpacity: 0.72
+      }).bindPopup(() => popup(props));
+      marker.addTo(brightnessLayer);
       bounds.push([lat, lng]);
       brightnessCount += 1;
     };
+
     const addStreetlightPoint = (feature) => {
       const [lng, lat] = feature.geometry.coordinates;
-      L.circleMarker([lat, lng], { radius: 7, color: "#38bdf8", weight: 2, fillColor: "#ffffff", fillOpacity: .9 }).bindPopup(popup(feature.properties || {})).addTo(streetlightLayer);
+      const marker = L.circleMarker([lat, lng], {
+        radius: 7,
+        color: "#38bdf8",
+        weight: 2,
+        fillColor: "#ffffff",
+        fillOpacity: 0.9
+      }).bindPopup(() => popup(feature.properties || {}));
+      marker.addTo(streetlightLayer);
       bounds.push([lat, lng]);
       streetlightCount += 1;
     };
+
     const loadGeoJSON = async (file) => {
       const response = await fetch(file);
       if (!response.ok) throw new Error(`${file}: ${response.status}`);
       return response.json();
     };
+
+    const addLayerControl = () => {
+      layerControl = L.control.layers(null, {
+        [t("layerBrightness")]: brightnessLayer,
+        [t("layerStreetlights")]: streetlightLayer
+      }, {
+        collapsed: false,
+        position: "topright"
+      }).addTo(map);
+    };
+
     const main = async () => {
       const brightnessCollections = await Promise.all(brightnessFiles.map(loadGeoJSON));
-      brightnessCollections.flatMap((collection) => collection.features || []).forEach(addBrightnessPoint);
+      brightnessCollections
+        .flatMap((collection) => collection.features || [])
+        .forEach(addBrightnessPoint);
+
       const streetlights = await loadGeoJSON(streetlightFile);
       (streetlights.features || []).forEach(addStreetlightPoint);
+
       document.getElementById("pointCount").textContent = brightnessCount.toLocaleString();
       document.getElementById("streetlightCount").textContent = streetlightCount.toLocaleString();
-      L.control.layers(null, { "Brightness": brightnessLayer, "Streetlights": streetlightLayer }, { collapsed: false, position: "topright" }).addTo(map);
+
+      applyLanguage();
+      addLayerControl();
       map.fitBounds(bounds, { padding: [40, 40] });
     };
-    main().catch((error) => { console.error(error); alert("地図データの読み込みに失敗しました。GitHub Pagesで開いているか確認してください。"); });
+
+    main().catch((error) => {
+      console.error(error);
+      alert(t("loadError"));
+    });
   </script>
 </body>
 </html>
