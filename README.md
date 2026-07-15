@@ -11,10 +11,14 @@ CSV「MESH2 - 街灯座標.csv」から変換した街灯座標のGeoJSONデー�
 
 ## Night brightness GeoJSON
 
-追加で、夜間明るさログ2件もGeoJSON化しています。
+追加で、夜間明るさログもGeoJSON化しています。
 
 - `text-2573dd47592e-1.geojson`: 802 point features
 - `night-brightness-2026-07-10.geojson`: 911 point features
+- `night-brightness-2026-07-15.geojson`: 1,820 point features
+- `night-brightness-2026-07-15-2.geojson`: 1,820 point features
+
+`night-brightness-2026-07-15.geojson` と `night-brightness-2026-07-15-2.geojson` は、元CSVの内容が同一です。地図表示では同じ点を重複表示しないようにしています。
 
 各Featureのgeometryに座標、propertiesに `time`, `accuracy`, `brightness`, `level`, `light_sensor` を入れています。
 

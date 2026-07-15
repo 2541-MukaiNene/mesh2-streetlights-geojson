@@ -160,7 +160,9 @@
   <script>
     const brightnessFiles = [
       "text-2573dd47592e-1.geojson",
-      "night-brightness-2026-07-10.geojson"
+      "night-brightness-2026-07-10.geojson",
+      "night-brightness-2026-07-15.geojson",
+      "night-brightness-2026-07-15-2.geojson"
     ];
     const streetlightFile = "streetlights.geojson";
     const translations = {
@@ -355,6 +357,7 @@
     const brightnessLayer = L.layerGroup().addTo(map);
     const streetlightLayer = L.layerGroup().addTo(map);
     const bounds = [];
+    const brightnessPointKeys = new Set();
     let brightnessCount = 0;
     let streetlightCount = 0;
 
@@ -369,6 +372,9 @@
     const addBrightnessPoint = (feature) => {
       const [lng, lat] = feature.geometry.coordinates;
       const props = feature.properties || {};
+      const pointKey = [props.time, lat, lng, props.brightness, props.level].join("|");
+      if (brightnessPointKeys.has(pointKey)) return;
+      brightnessPointKeys.add(pointKey);
       const color = colorForBrightness(props.brightness);
       const marker = L.circleMarker([lat, lng], {
         radius: 5,
